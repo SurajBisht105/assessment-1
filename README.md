@@ -1,46 +1,163 @@
-# Getting Started with Create React App
+# Property Listing Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+- **Property Listings**: View properties in a responsive card-based grid layout
+- **Search & Filter**: 
+  - Filter properties by type (Plot, Shed, Store)
+  - Search properties by name or location in real-time
+- **Add Properties**: Create new property listings through a modal form
+- **Property Details**: View detailed information about each property in a modal
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
+- **Type Safety**: Built with TypeScript for better code reliability
+- **Modern UI**: Clean and modern interface using Tailwind CSS
 
-### `npm start`
+## 📋 Prerequisites
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Before you begin, ensure you have the following installed:
+- **Node.js** (v16.0.0 or higher)
+- **npm** (v7.0.0 or higher) 
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 🛠️ Tech Stack
 
-### `npm test`
+- **Frontend Framework**: React 18.2.0
+- **Language**: TypeScript 5.2.2
+- **Build Tool**: Vite 5.1.4
+- **Styling**: Tailwind CSS 3.4.1
+- **HTTP Client**: Axios 1.6.7
+- **Mock API**: JSON Server 0.17.4
+- **Linting**: ESLint with TypeScript support
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 📦 Installation
 
-### `npm run build`
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd property-listing-app
+   ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+3. **Set up the mock server data**
+   
+   The project includes a `server/db.json` file with sample property data. This file is already configured and ready to use.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🚀 Running the Application
 
-### `npm run eject`
+You need to run two servers: the mock API server and the development server.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Option 1: Using JSON Server (Recommended)
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. **Start the JSON Server** (Terminal 1):
+   ```bash
+   npm run server
+   ```
+   This will start the mock API server at `http://localhost:3001`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+2. **Start the development server** (Terminal 2):
+   ```bash
+   npm run dev
+   ```
+   This will start the Vite development server at `http://localhost:5173`
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+3. **Open your browser** and navigate to `http://localhost:5173`
 
-## Learn More
+### Option 2: Using localStorage (No server needed)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+If you prefer not to use JSON Server, the application includes a localStorage implementation. Simply update `src/services/api.ts` with the localStorage version provided in the codebase and run:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm run dev
+```
+
+## 📁 Project Structure
+
+```
+property-listing-app/
+├── public/                  # Static assets
+│   └── vite.svg
+├── server/                  # Mock server data
+│   └── db.json             # JSON Server database
+├── src/                    # Source code
+│   ├── components/         # React components
+│   │   ├── AddPropertyForm.tsx      # Form for adding new properties
+│   │   ├── FilterBar.tsx            # Search and filter controls
+│   │   ├── Layout.tsx               # Main layout wrapper
+│   │   ├── PropertyCard.tsx         # Individual property card
+│   │   ├── PropertyDetailsModal.tsx # Modal for property details
+│   │   └── PropertyList.tsx         # Grid of property cards
+│   ├── services/           # API services
+│   │   └── api.ts          # API calls and data fetching
+│   ├── types/              # TypeScript type definitions
+│   │   └── property.ts     # Property interface and types
+│   ├── App.tsx             # Main application component
+│   ├── index.css           # Global styles and Tailwind imports
+│   └── main.tsx            # Application entry point
+├── .eslintrc.cjs           # ESLint configuration
+├── .gitignore              # Git ignore file
+├── index.html              # HTML entry point
+├── package.json            # Project dependencies and scripts
+├── postcss.config.js       # PostCSS configuration
+├── tailwind.config.js      # Tailwind CSS configuration
+├── tsconfig.json           # TypeScript configuration
+├── tsconfig.node.json      # TypeScript config for Node
+└── vite.config.ts          # Vite configuration
+```
+
+## 🔧 Available Scripts
+
+- `npm run dev` - Start the development server
+
+- `npm run server` - Start JSON Server
+
+## 🌐 API Endpoints
+
+The application uses the following REST API endpoints:
+
+- `GET /properties` - Fetch all properties
+- `POST /properties` - Create a new property
+
+
+## 🎨 UI Components
+
+### 1. **Property Card**
+- Displays property type, name, location, and price
+- Shows a brief description
+- "View" button to see full details
+
+### 2. **Filter Bar**
+- Dropdown to filter by property type
+- Search input for name/location search
+- Real-time filtering
+
+### 3. **Add Property Form**
+- Modal form with validation
+- Fields: Name, Type, Price, Location, Description
+- Automatic list refresh after submission
+
+### 4. **Property Details Modal**
+- Full property information
+- Property image
+- Detailed description
+- Location coordinates (ready for map integration)
+
+
+## 🧪 Development Tips
+
+1. **Hot Module Replacement**: The development server supports HMR for instant updates
+2. **TypeScript**: All components use TypeScript for type safety
+3. **Tailwind IntelliSense**: Install the Tailwind CSS IntelliSense VS Code extension for better development experience
+4. **React Developer Tools**: Use React DevTools browser extension for debugging
+
+
+### JSON Server Not Found
+If you get "json-server: command not found":
+```bash
+npm install --save-dev json-server
+```
+
+
